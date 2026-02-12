@@ -1,3 +1,5 @@
+"use client"
+
 import s from "./Riders.module.scss"
 import Rider from "@/bases/Rider/Rider"
 import { useRiders } from "@/contexts/Riders.context"

@@ -1,3 +1,5 @@
+"use client"
+
 import s from "./Kanban.module.scss"
 import Column from "@/components/Column/Column"
 import { useOrders } from "@/contexts/Orders.context"
@@ -12,7 +14,7 @@ export default function Kanban() {
 				orders={orders.filter((i) => i.state === "PENDING")}
 				onClick={() =>
 					alert(
-						"mmmmm..., deberias de modificar esto! tenemos que hacer que las ordenes lleguen hasta listo y se entreguen!",
+						"Ajusta el flujo para que las órdenes lleguen a Listo y se marquen como Entregado.",
 					)
 				}
 			/>

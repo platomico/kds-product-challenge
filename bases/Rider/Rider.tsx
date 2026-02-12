@@ -1,6 +1,8 @@
-import { Rider as RiderProps } from "@/dtos/Rider.dto"
+"use client"
+
+import { Rider as RiderProperties } from "@/dtos/Rider.dto"
 import s from "./Rider.module.scss"
-export default function Rider(props: RiderProps) {
+export default function Rider(props: RiderProperties) {
 	return (
 		<div
 			onClick={() => props.pickup()}

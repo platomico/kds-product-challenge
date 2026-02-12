@@ -1,28 +1,25 @@
+"use client"
+
+import { Rider } from "@/dtos/Rider.dto"
+import { useOrders } from "@/contexts/Orders.context"
 import {
-	ReactNode,
 	createContext,
 	useContext,
 	useEffect,
 	useState,
 } from "react"
-import { useOrders } from "@/contexts/Orders.context"
 import { getRandomInterval } from "@/helpers/utilities"
-import { Rider } from "@/dtos/Rider.dto"
+import type {
+	RidersContextProperties,
+	RidersProviderProperties,
+} from "@/types/contexts.types"
 
-export type RidersContextProps = {
-	riders: Array<Rider>
-}
-
-export const RidersContext = createContext<RidersContextProps>(
+export const RidersContext = createContext<RidersContextProperties>(
 	// @ts-ignore
 	{},
 )
 
-export type RidersProviderProps = {
-	children: ReactNode
-}
-
-export function RidersProvider(props: RidersProviderProps) {
+export function RidersProvider(props: RidersProviderProperties) {
 	const [riders, setRiders] = useState<Array<Rider>>([])
 	const [assignedOrders, setAssignedOrders] = useState<string[]>([])
 	const { orders, pickup } = useOrders()
@@ -37,7 +34,7 @@ export function RidersProvider(props: RidersProviderProps) {
 						...prev,
 						{
 							orderWanted: order.id,
-							pickup,
+							pickup: () => pickup(order),
 						},
 					])
 				},

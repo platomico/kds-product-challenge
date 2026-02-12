@@ -1,28 +1,24 @@
+"use client"
+
 import { Order } from "@/dtos/Order.dto"
 import { OrderOrchestrator } from "@/orchestrators/OrderOrchestrator"
+import type {
+	OrdersContextProperties,
+	OrdersProviderProperties,
+} from "@/types/contexts.types"
 import {
-	ReactNode,
 	createContext,
 	useContext,
 	useEffect,
 	useState,
 } from "react"
 
-export type OrdersContextProps = {
-	orders: Array<Order>
-	pickup: (order: Order) => void
-}
-
-export const OrdersContext = createContext<OrdersContextProps>(
+export const OrdersContext = createContext<OrdersContextProperties>(
 	// @ts-ignore
 	{},
 )
 
-export type OrdersProviderProps = {
-	children: ReactNode
-}
-
-export function OrdersProvider(props: OrdersProviderProps) {
+export function OrdersProvider(props: OrdersProviderProperties) {
 	const [orders, setOrders] = useState<Array<Order>>([])
 
 	useEffect(() => {

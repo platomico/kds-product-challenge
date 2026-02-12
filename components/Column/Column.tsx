@@ -1,13 +1,9 @@
+"use client"
+
 import s from "./Column.module.scss"
-import { Order } from "@/dtos/Order.dto"
+import type { ColumnProperties } from "@/types/components.types"
 
-export type ColumnProps = {
-	orders: Array<Order>
-	title: string
-	onClick?: (order: Order) => void
-}
-
-export default function Column(props: ColumnProps) {
+export default function Column(props: ColumnProperties) {
 	return (
 		<div className={s["pk-column"]}>
 			<div className={s["pk-column__title"]}>
